@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reiki • Armonía y Energía</title>
+  <meta name="description" content="Sesiones de Reiki presenciales y a distancia. Equilibrio energético, gestión del estrés y descanso profundo." />
+  <style>
+    /* ====== Diseño base (sin dependencias externas) ====== */
+    :root{
+      --bg: #f9fbff;
+      --surface: #ffffff;
+      --card: #f3f6ff;
+      --text: #0f1222;
+      --muted: #4f5472;
+      --brand: #8fd3ff;      /* celeste etéreo */
+      --brand-2: #cfa7ff;    /* violeta suave */
+      --accent: #7affc6;     /* menta */
+      --ok: #3ddc97;
+      --warn: #ffd166;
+      --err: #ff6b6b;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(10,20,40,.12);
+    }
+        html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text); background: radial-gradient(1200px 700px at 10% 0%, rgba(143,211,255,.28), transparent 55%),
+                 radial-gradient(1200px 700px at 100% 10%, rgba(207,167,255,.18), transparent 55%),
+                 linear-gradient(180deg, #f9fbff 0%, #ffffff 100%);
+      background-attachment: fixed; scroll-behavior:smooth;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1120px, 92%); margin-inline:auto}
+    .btn{display:inline-flex; align-items:center; gap:.6rem; padding:.9rem 1.1rem; border-radius: 999px; font-weight:600; box-shadow:var(--shadow); background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b0b10; border:0; cursor:pointer; transition: background .2s ease, filter .2s ease, box-shadow .2s ease}
+    .btn.secondary{background:transparent; color:var(--text); border:1px solid rgba(10,20,40,.12)}
+    .chip{display:inline-block; padding:.35rem .7rem; border-radius:999px; background:rgba(0,0,0,.06); color:var(--muted); font-size:.85rem}
+    .card{background:linear-gradient(180deg, rgba(10,20,40,.02), rgba(10,20,40,.01)); border:1px solid rgba(10,20,40,.08); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .grid{display:grid; gap:1.2rem}
+    .grid.cols-3{grid-template-columns: repeat(3, minmax(0,1fr))}
+    .grid.cols-2{grid-template-columns: repeat(2, minmax(0,1fr))}
+    @media (max-width: 980px){ .grid.cols-3{grid-template-columns:1fr 1fr} }
+    @media (max-width: 720px){ .grid.cols-3, .grid.cols-2{grid-template-columns:1fr} }
+
+    /* Extras de responsividad */
+    @media (max-width: 720px){
+      header .nav{padding:.6rem 0; gap:.4rem}
+      header .nav ul{display:none}
+      .hero{padding: clamp(4.8rem, 12vw, 6.8rem) 1rem 3.6rem}
+      .hero h1{font-size: clamp(1.8rem, 8vw, 2.4rem)}
+      .hero p{font-size:1rem}
+      .quicklinks{gap:.4rem}
+      .service{padding:1rem}
+    }
+
+    /* ====== Navegación ====== */
+    header{position:sticky; top:0; z-index:10; backdrop-filter: blur(8px); border-bottom:1px solid rgba(10,20,40,.08); margin-bottom:12px;}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:.7rem 0}
+    .brand{display:flex; align-items:center; gap:.7rem}
+    .brand .dot{width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:0 0 0 4px rgba(111,0,255,.15)}
+    .nav a{color:var(--muted)}
+    .nav ul{display:flex; list-style:none; gap:1rem; margin:0; padding:0}
+    .nav a:hover{color:var(--text)}
+    .nav .actions{display:flex; gap:.6rem; align-items:center}
+    .toggle{background:transparent; border:1px solid rgba(255,255,255,.18); color:var(--muted); border-radius:999px; padding:.45rem .7rem}
+
+    /* ====== Menú móvil (hamburguesa + panel) ====== */
+    .hamburger{display:none; width:42px; height:42px; border-radius:12px; border:1px solid rgba(10,20,40,.12); background:rgba(255,255,255,.85); box-shadow:var(--shadow); align-items:center; justify-content:center}
+    .hamburger .bar{position:relative; width:18px; height:2px; background:var(--muted); border-radius:2px}
+    .hamburger .bar::before,.hamburger .bar::after{content:""; position:absolute; left:0; width:18px; height:2px; background:var(--muted); border-radius:2px}
+    .hamburger .bar::before{transform:translateY(-6px)}
+    .hamburger .bar::after{transform:translateY(6px)}
+
+    .mobile-menu{position:fixed; inset:0; z-index:30; display:none}
+    .mobile-menu.active{display:block}
+    .mm-backdrop{position:absolute; inset:0; background:rgba(10,20,40,.45); backdrop-filter:blur(4px); opacity:0; transition:opacity .25s ease}
+    .mm-panel{position:absolute; top:0; right:0; width:min(86vw, 360px); height:100%; background:var(--surface); border-left:1px solid rgba(10,20,40,.08); box-shadow:-20px 0 40px rgba(10,20,40,.12); transform:translateX(100%); transition:transform .25s ease}
+    .mobile-menu.active .mm-backdrop{opacity:1}
+    .mobile-menu.active .mm-panel{transform:translateX(0)}
+    .mm-head{display:flex; align-items:center; justify-content:space-between; padding:1rem; border-bottom:1px solid rgba(10,20,40,.08)}
+    .mm-head .close{width:42px; height:42px; border-radius:12px; border:1px solid rgba(10,20,40,.12); background:#fff; cursor:pointer}
+    .mm-nav{padding:1rem}
+    .mm-nav a{display:block; padding:.9rem 1rem; border-radius:12px}
+    .mm-nav a:hover{background:rgba(10,20,40,.05)}
+    .mm-cta{padding:1rem}
+
+    @media (max-width:720px){ .hamburger{display:inline-flex} header .actions .btn{display:none} }
+
+    /* ====== Hero ====== */
+    .hero{padding: clamp(6rem, 12vw, 10.5rem) clamp(1rem, 3vw, 2rem) 5rem; position:relative; overflow:hidden}
+    .hero .orb{position:absolute; filter:blur(60px); opacity:.45; pointer-events:none}
+    .hero .orb.o1{width:380px; height:380px; left:-80px; top:-40px; background:radial-gradient(circle at 30% 30%, #8fd3ff, transparent 60%)}
+    .hero .orb.o2{width:480px; height:480px; right:-80px; top:-20px; background:radial-gradient(circle at 60% 30%, #cfa7ff, transparent 60%)}
+    .hero h1{font-size:clamp(2rem, 5vw, 3.4rem); line-height:1.1; margin:0 0 1rem}
+    .hero p{max-width:680px; font-size:clamp(1rem, 2.5vw, 1.15rem); color:var(--muted)}
+    .hero .chip{margin-bottom:.8rem}
+    .quicklinks{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.8rem}
+
+
+    /* ====== Secciones comunes ====== */
+    section{padding: clamp(2.2rem, 6vw, 4.5rem) 0; scroll-margin-top: 80px}
+    section h2{font-size: clamp(1.6rem, 4vw, 2.2rem); margin:0 0 1rem}
+    section p.lead{color:var(--muted); max-width:760px}
+
+    /* ====== Servicios ====== */
+    .service{padding:1.1rem; display:flex; flex-direction:column}
+    .service h3{margin:.2rem 0 .4rem; font-size:1.15rem}
+    .service p{color:var(--muted)}
+    /* CTA al fondo y botón a lo ancho */
+    .service .mt-m:last-child{margin-top:auto}
+    .service .btn{width:100%; justify-content:center; padding:1rem 1.1rem; border-radius:14px; transition:transform .2s ease, box-shadow .2s ease; box-sizing:border-box}
+    .service .tag{font-size:.85rem; color:var(--text)}
+
+    /* Mini header de imagen en las cards de servicio */
+    .service .thumb{position:relative; aspect-ratio:4/3; border-radius:14px; overflow:hidden; background:linear-gradient(135deg, rgba(143,211,255,.25), rgba(207,167,255,.25)); border:1px solid rgba(10,20,40,.06); margin-bottom:1rem; box-shadow: 0 6px 20px rgba(10,20,40,.06)}
+    .service .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+    .service .thumb .chip{position:absolute; top:14px; left:14px; padding:.4rem .66rem; background:rgba(255,255,255,.92); color:#0f1222; border:1px solid rgba(10,20,40,.08); box-shadow:0 6px 20px rgba(10,20,40,.08); backdrop-filter: saturate(140%) blur(6px); font-weight:600} 
+    .chip.clock::before{content:"⏱"; margin-right:.35rem; opacity:.85} 
+    @media (max-width:720px){ .service .thumb .chip{top:10px; left:10px} }
+
+    .service .btn:hover, .service .btn:focus-visible{transform:translateY(-2px); box-shadow:0 14px 26px rgba(10,20,40,.16); outline:none}
+    .service .btn:active{transform:translateY(-1px)}
+    .card.service{overflow:hidden}
+
+    .btn:hover, .btn:focus-visible{background: linear-gradient(135deg, #5aa9ef, #a07ee7); filter:saturate(110%); cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><text y='24' font-size='22'>🙏</text></svg>") 10 16, pointer; outline:none}
+
+    /* ====== Beneficios ====== */
+    .benefit{display:flex; gap:.9rem; align-items:flex-start; padding:1rem}
+    .benefit .icon{width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); display:grid; place-items:center; color:#0b0b10; font-weight:800}
+
+    /* ====== Método ====== */
+    .step{padding:1.2rem}
+    .step h4{margin:.1rem 0 .4rem}
+    .step p{color:var(--muted)}
+
+    /* ====== Testimonios (carrusel 4+3) ====== */
+    .testi{margin-top:1rem}
+    .testi .row{position:relative; overflow:hidden}
+    .testi .track{display:flex; gap:1rem; padding:.5rem 0; animation: scroll 45s linear infinite; will-change: transform}
+    .testi .track.reverse{animation-duration:52s; animation-direction: reverse}
+    @keyframes scroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+    .post{width: clamp(260px, 38vw, 360px); flex: 0 0 auto; padding:1rem}
+    .post blockquote{margin:0 0 .6rem; color:var(--muted)}
+    .post .meta{display:flex; align-items:center; gap:.7rem; margin-bottom:.6rem}
+    .post .avatar{width:36px;height:36px;border-radius:50%; background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+    .post strong{display:block}
+    .testi .fade{position:absolute; top:0; bottom:0; width:60px; pointer-events:none}
+    .testi .fade.left{left:0; background:linear-gradient(90deg, var(--bg), rgba(255,255,255,0))}
+    .testi .fade.right{right:0; background:linear-gradient(270deg, var(--bg), rgba(255,255,255,0))}
+    @media (max-width:720px){ .post{width:78vw} .testi .fade{width:24px} }
+
+    /* ====== FAQ ====== */
+    details{background:rgba(10,20,40,.03); border:1px solid rgba(10,20,40,.08); border-radius:12px; padding:1rem}
+    summary{cursor:pointer; font-weight:600}
+    details + details{margin-top:.8rem}
+
+    /* ====== Footer ====== */
+    footer .cols{display:grid; grid-template-columns: 1.3fr .7fr; gap:1rem}
+    @media (max-width: 860px){ footer .cols{grid-template-columns:1fr} }
+
+    /* ====== flotante WhatsApp ====== */
+    .wa{position:fixed; right:16px; bottom:16px; z-index:20}
+
+    /* ====== Utilidades ====== */
+    .center{text-align:center}
+    .mt-s{margin-top:.6rem}
+    .mt-m{margin-top:1rem}
+    .mt-l{margin-top:1.6rem}
+  </style>
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Inicio">
+        <span class="dot"></span>
+        <strong>Reiki • Armonía</strong>
+      </a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#metodo">Método</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="actions">
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false"><span class="bar"></span></button>
+        <a class="btn" href="https://wa.me/5491100000000" target="_blank" rel="noopener" aria-label="Reservar por WhatsApp">
+          Reservar sesión
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== Menú móvil ====== -->
+  <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mm-backdrop"></div>
+    <div class="mm-panel" role="dialog" aria-modal="true">
+      <div class="mm-head">
+        <div class="brand" style="gap:.6rem"><span class="dot"></span><strong>Reiki • Armonía</strong></div>
+        <button class="close" id="mmClose" aria-label="Cerrar menú">✕</button>
+      </div>
+      <nav class="mm-nav" aria-label="Navegación móvil">
+        <a href="#servicios">Servicios</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#metodo">Método</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="mm-cta">
+        <a class="btn" href="https://wa.me/5491100000000" target="_blank" rel="noopener">Reservar sesión</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero container" id="top">
+    <div class="orb o1" aria-hidden="true"></div>
+    <div class="orb o2" aria-hidden="true"></div>
+    <span class="chip">Reiki presencial y a distancia</span>
+    <h1>Equilibrá tu energía. Volvé a tu centro.</h1>
+    <p>Sesiones de Reiki para aliviar el estrés, mejorar el descanso y armonizar tus emociones. Un espacio seguro y cálido para reconectar con tu vitalidad natural.</p>
+    <nav class="quicklinks" aria-label="Secciones principales">
+      <a href="#servicios" class="chip">Servicios</a>
+      <a href="#beneficios" class="chip">Beneficios</a>
+      <a href="#metodo" class="chip">Método</a>
+      <a href="#sobre-mi" class="chip">Sobre mí</a>
+      <a href="#faq" class="chip">FAQ</a>
+    </nav>
+  </section>
+
+  <!-- ====== Servicios ====== -->
+  <section id="servicios">
+    <div class="container">
+      <h2>Servicios</h2>
+      <p class="lead">Elegí la modalidad que más se ajuste a tu momento. Todas las sesiones incluyen una breve charla inicial, práctica guiada y recomendaciones simples para sostener la armonía en casa.</p>
+      <div class="grid cols-3 mt-m">
+        <article class="card service">
+          <figure class="thumb">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1200&auto=format&fit=crop" alt="Reiki presencial" loading="lazy" />
+            <span class="chip clock">60 min</span>
+          </figure>
+          <h3>Reiki Presencial</h3>
+          <p>Sesión individual de imposición de manos para liberar tensiones, calmar la mente y favorecer el descanso. Espacio higienizado y música suave.</p>
+          <div class="mt-m"><a class="btn" href="https://wa.me/5491100000000" target="_blank" rel="noopener">Reservar</a></div>
+        </article>
+        <article class="card service">
+          <figure class="thumb">
+            <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop" alt="Reiki a distancia" loading="lazy" />
+            <span class="chip clock">45–60 min</span>
+          </figure>
+          <h3>Reiki a Distancia</h3>
+          <p>Ideal si estás con poco tiempo o vivís lejos. Coordinamos intención, horario y un breve seguimiento por mensaje o llamada.</p>
+          <div class="mt-m"><a class="btn" href="https://wa.me/5491100000000" target="_blank" rel="noopener">Coordinar</a></div>
+        </article>
+        <article class="card service">
+          <figure class="thumb">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop" alt="Armonización de Chakras" loading="lazy" />
+            <span class="chip clock">90 min</span>
+          </figure>
+          <h3>Armonización de Chakras</h3>
+          <p>Trabajo focalizado con respiración suave y visualización para equilibrar centros energéticos. Recomendaciones personalizadas.</p>
+          <div class="mt-m"><a class="btn" href="https://wa.me/5491100000000" target="_blank" rel="noopener">Saber más</a></div>
+        </article>
+      </div>
+      <div class="grid cols-3 mt-m">
+        <article class="card service">
+          <figure class="thumb">
+            <img src="https://images.unsplash.com/photo-1526726538690-5cbf956ae2fd?q=80&w=1200&auto=format&fit=crop" alt="Reiki Express" loading="lazy" />
+            <span class="chip clock">30 min</span>
+          </figure>
+          <h3>Reiki Express</h3>
+          <p>Una pausa breve para resetear cuerpo y mente. Ideal entre tareas o a mitad de jornada.</p>
+          <div class="mt-m"><a class="btn" href="https://wa.me/5491100000000" target="_blank" rel="noopener">Agendar</a></div>
+        </article>
+        <article class="card service">
+          <figure class="thumb">
+            <img src="https://images.unsplash.com/photo-1556228724-4c1e87fbf071?q=80&w=1200&auto=format&fit=crop" alt="Reiki + Meditación Guiada" loading="lazy" />
+            <span class="chip clock">75 min</span>
+          </figure>
+          <h3>Reiki + Meditación Guiada</h3>
+          <p>Combinamos Reiki con una visualización suave para profundizar la relajación y el foco interno.</p>
+          <div class="mt-m"><a class="btn" href="https://wa.me/5491100000000" target="_blank" rel="noopener">Reservar</a></div>
+        </article>
+        <article class="card service">
+          <figure class="thumb">
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1200&auto=format&fit=crop" alt="Reiki para Estrés y Ansiedad" loading="lazy" />
+            <span class="chip clock">60 min</span>
+          </figure>
+          <h3>Reiki para Estrés y Ansiedad</h3>
+          <p>Sesión enfocada en calmar el sistema nervioso y soltar tensión acumulada. Recomendaciones simples para el día a día.</p>
+          <div class="mt-m"><a class="btn" href="https://wa.me/5491100000000" target="_blank" rel="noopener">Coordinar</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Beneficios ====== -->
+  <section id="beneficios">
+    <div class="container">
+      <h2>Beneficios</h2>
+      <div class="grid cols-3 mt-m">
+        <div class="card benefit"><div class="icon">☯</div><div><strong>Estrés abajo</strong><div class="mt-s">Promueve relajación profunda y serena el sistema nervioso.</div></div></div>
+        <div class="card benefit"><div class="icon">💤</div><div><strong>Mejor descanso</strong><div class="mt-s">Favorece ciclos de sueño más reparadores.</div></div></div>
+        <div class="card benefit"><div class="icon">💗</div><div><strong>Equilibrio emocional</strong><div class="mt-s">Acompaña procesos de cambio con más claridad y calma.</div></div></div>
+        <div class="card benefit"><div class="icon">🌿</div><div><strong>Bienestar físico</strong><div class="mt-s">Alivia tensiones y contribuye a la sensación de liviandad.</div></div></div>
+        <div class="card benefit"><div class="icon">🕯️</div><div><strong>Presencia</strong><div class="mt-s">Te ayuda a habitar el presente con más suavidad.</div></div></div>
+        <div class="card benefit"><div class="icon">🔄</div><div><strong>Energía vital</strong><div class="mt-s">Favorece el flujo natural de tu energía (Ki/Prana).</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Método ====== -->
+  <section id="metodo">
+    <div class="container">
+      <h2>Cómo es una sesión</h2>
+      <p class="lead">Una experiencia amable y contenida, respetando tus tiempos. Así trabajamos:</p>
+      <div class="grid cols-3 mt-m">
+        <div class="card step">
+          <h4>1) Intención</h4>
+          <p>Definimos un propósito sencillo (por ejemplo, descanso, calma, foco). Respiración breve para sintonizar.</p>
+        </div>
+        <div class="card step">
+          <h4>2) Reiki</h4>
+          <p>Imposición de manos en puntos claves del cuerpo (o a distancia), acompañando la circulación energética con música suave.</p>
+        </div>
+        <div class="card step">
+          <h4>3) Cierre</h4>
+          <p>Compartimos cómo te sentiste y te llevás sugerencias simples (agua, respiración, micro-hábitos) para sostener la armonía.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Sobre mí ====== -->
+  <section id="sobre-mi">
+    <div class="container grid cols-2">
+      <article>
+        <h2>Hola, soy <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; color:transparent">[Tu Nombre]</span></h2>
+        <p class="lead">Practicante y facilitador/a de Reiki. Acompaño procesos de bienestar desde una mirada humana y simple. Formación en [escuela] – Nivel [I/II/Maestría].</p>
+        <p>Mi enfoque es cálido y respetuoso: creo en la escucha, la presencia y los pequeños hábitos cotidianos que expanden nuestra energía. Será un placer acompañarte.</p>
+        <div class="mt-m">
+          <a class="btn" href="https://wa.me/5491100000000" target="_blank" rel="noopener">Quiero coordinar</a>
+          <a class="btn secondary" href="#faq">Preguntas frecuentes</a>
+        </div>
+      </article>
+      <aside class="card" aria-label="Imagen o retrato" style="min-height:320px; display:grid; place-items:center;">
+        <div style="width:88%; aspect-ratio: 4/3; border-radius:12px; background: linear-gradient(135deg, rgba(143,211,255,.25), rgba(207,167,255,.25)); border:1px dashed rgba(255,255,255,.25); display:grid; place-items:center; color:var(--muted)">Tu foto aquí</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ====== Testimonios ====== -->
+  <section id="testimonios">
+    <div class="container">
+      <h2>Lo que sienten mis consultantes</h2>
+      <div class="testi">
+        <!-- Fila superior: 4 posts -->
+        <div class="row" aria-label="Testimonios fila superior">
+          <div class="fade left" aria-hidden="true"></div>
+          <div class="fade right" aria-hidden="true"></div>
+          <div class="track">
+            <article class="card post">
+              <div class="meta"><div class="avatar"></div><div><strong>A., Palermo</strong><span class="chip">Sesión presencial</span></div></div>
+              <blockquote>“Dormí profundo por primera vez en semanas. La sesión fue súper contenedora.”</blockquote>
+            </article>
+            <article class="card post">
+              <div class="meta"><div class="avatar"></div><div><strong>L., CABA</strong><span class="chip">Reiki a distancia</span></div></div>
+              <blockquote>“Sentí mucha paz y claridad. Las recomendaciones para casa me ayudaron un montón.”</blockquote>
+            </article>
+            <article class="card post">
+              <div class="meta"><div class="avatar"></div><div><strong>M., Córdoba</strong><span class="chip">Armonización</span></div></div>
+              <blockquote>“Aun a distancia pude percibir el calor en las manos y un alivio en el pecho.”</blockquote>
+            </article>
+            <article class="card post">
+              <div class="meta"><div class="avatar"></div><div><strong>S., Rosario</strong><span class="chip">Reiki + Meditación</span></div></div>
+              <blockquote>“Salí liviana y con la mente clara. La visualización me ayudó muchísimo.”</blockquote>
+            </article>
+            <!-- Duplicados para loop infinito -->
+            <article class="card post" aria-hidden="true">
+              <div class="meta"><div class="avatar"></div><div><strong>A., Palermo</strong><span class="chip">Sesión presencial</span></div></div>
+              <blockquote>“Dormí profundo por primera vez en semanas. La sesión fue súper contenedora.”</blockquote>
+            </article>
+            <article class="card post" aria-hidden="true">
+              <div class="meta"><div class="avatar"></div><div><strong>L., CABA</strong><span class="chip">Reiki a distancia</span></div></div>
+              <blockquote>“Sentí mucha paz y claridad. Las recomendaciones para casa me ayudaron un montón.”</blockquote>
+            </article>
+            <article class="card post" aria-hidden="true">
+              <div class="meta"><div class="avatar"></div><div><strong>M., Córdoba</strong><span class="chip">Armonización</span></div></div>
+              <blockquote>“Aun a distancia pude percibir el calor en las manos y un alivio en el pecho.”</blockquote>
+            </article>
+            <article class="card post" aria-hidden="true">
+              <div class="meta"><div class="avatar"></div><div><strong>S., Rosario</strong><span class="chip">Reiki + Meditación</span></div></div>
+              <blockquote>“Salí liviana y con la mente clara. La visualización me ayudó muchísimo.”</blockquote>
+            </article>
+          </div>
+        </div>
+        <!-- Fila inferior: 3 posts (inversa) -->
+        <div class="row" aria-label="Testimonios fila inferior">
+          <div class="fade left" aria-hidden="true"></div>
+          <div class="fade right" aria-hidden="true"></div>
+          <div class="track reverse">
+            <article class="card post">
+              <div class="meta"><div class="avatar"></div><div><strong>J., Mendoza</strong><span class="chip">Reiki Express</span></div></div>
+              <blockquote>“Un reset total en media hora. Me devolvió la energía para seguir el día.”</blockquote>
+            </article>
+            <article class="card post">
+              <div class="meta"><div class="avatar"></div><div><strong>V., Belgrano</strong><span class="chip">Sesión presencial</span></div></div>
+              <blockquote>“Me sentí cuidada y escuchada. Dormí mejor toda la semana.”</blockquote>
+            </article>
+            <article class="card post">
+              <div class="meta"><div class="avatar"></div><div><strong>P., La Plata</strong><span class="chip">Reiki a distancia</span></div></div>
+              <blockquote>“No podía creer la calma que sentí a la distancia. Repetiría sin dudar.”</blockquote>
+            </article>
+            <!-- Duplicados para loop infinito -->
+            <article class="card post" aria-hidden="true">
+              <div class="meta"><div class="avatar"></div><div><strong>J., Mendoza</strong><span class="chip">Reiki Express</span></div></div>
+              <blockquote>“Un reset total en media hora. Me devolvió la energía para seguir el día.”</blockquote>
+            </article>
+            <article class="card post" aria-hidden="true">
+              <div class="meta"><div class="avatar"></div><div><strong>V., Belgrano</strong><span class="chip">Sesión presencial</span></div></div>
+              <blockquote>“Me sentí cuidada y escuchada. Dormí mejor toda la semana.”</blockquote>
+            </article>
+            <article class="card post" aria-hidden="true">
+              <div class="meta"><div class="avatar"></div><div><strong>P., La Plata</strong><span class="chip">Reiki a distancia</span></div></div>
+              <blockquote>“No podía creer la calma que sentí a la distancia. Repetiría sin dudar.”</blockquote>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FAQ ====== -->
+  <section id="faq">
+    <div class="container">
+      <h2>Preguntas frecuentes</h2>
+      <details class="mt-m">
+        <summary>¿Necesito experiencia previa?</summary>
+        <p>Para nada. El Reiki es suave y apto para todas las edades. Acompaño cada paso.</p>
+      </details>
+      <details>
+        <summary>¿Presencial o a distancia?</summary>
+        <p>Ambas funcionan. Elegimos según tu disponibilidad. A distancia, coordinamos intención y horario, y luego te comparto un pequeño seguimiento.</p>
+      </details>
+      <details>
+        <summary>¿Cada cuánto conviene venir?</summary>
+        <p>Depende del momento: muchas personas comienzan con 2–3 sesiones cercanas y luego sostienen de forma mensual o estacional.</p>
+      </details>
+      <details>
+        <summary>¿Reemplaza tratamiento médico?</summary>
+        <p>No. El Reiki es un complemento de bienestar, no sustituye indicaciones médicas ni terapéuticas.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ====== CTA final ====== -->
+  <section>
+    <div class="container center card" style="padding:2rem;">
+      <h2>¿Agendamos tu sesión?</h2>
+      <p class="lead">Escribime por WhatsApp, contame tu momento y coordinamos día y hora.</p>
+      <div class="mt-m">
+        <a class="btn" href="https://wa.me/5491100000000" target="_blank" rel="noopener">Enviar mensaje</a>
+      </div>
+      <p class="mt-m" style="color:var(--muted); font-size:.9rem">Aviso: El Reiki es una práctica complementaria de bienestar. No sustituye diagnósticos ni tratamientos médicos profesionales.</p>
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <div class="container cols">
+      <div>
+        <h3>Contacto</h3>
+        <p class="mt-s">WhatsApp: <a href="https://wa.me/5491100000000" target="_blank" rel="noopener">+54 9 11 0000-0000</a></p>
+        <p class="mt-s">Email: <a href="mailto:hola@tu-reiki.com">hola@tu-reiki.com</a></p>
+        <p class="mt-s">Instagram: <a href="#" rel="noopener" target="_blank">@tu.reiki</a></p>
+      </div>
+      <div>
+        <h3>Dirección</h3>
+        <p class="mt-s">[Barrio / Ciudad], Argentina</p>
+        <p style="color:var(--muted); font-size:.9rem">Atiendo con turno previo. Sesiones a distancia disponibles.</p>
+      </div>
+    </div>
+    <div class="container" style="padding:1.2rem 0; color:var(--muted); font-size:.9rem">© <span id="y"></span> Reiki • Armonía. Hecho con calma ✨</div>
+  </footer>
+
+  <!-- Botón flotante WhatsApp -->
+  <a class="wa btn" href="https://wa.me/5491100000000" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">WhatsApp</a>
+
+  <script>
+    // Año dinámico
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // ====== Menú móvil ======
+    const openBtn = document.getElementById('hamburger');
+    const mm = document.getElementById('mobileMenu');
+    const closeBtn = document.getElementById('mmClose');
+    const backdrop = mm ? mm.querySelector('.mm-backdrop') : null;
+
+    function openMenu(){ if(!mm) return; mm.classList.add('active'); if(openBtn) openBtn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+    function closeMenu(){ if(!mm) return; mm.classList.remove('active'); if(openBtn) openBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+
+    openBtn && openBtn.addEventListener('click', openMenu);
+    closeBtn && closeBtn.addEventListener('click', closeMenu);
+    backdrop && backdrop.addEventListener('click', closeMenu);
+
+    // Cerrar al navegar a una sección
+    mm && mm.querySelectorAll('.mm-nav a').forEach(a=> a.addEventListener('click', closeMenu));
+
+    // Cerrar con Escape
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeMenu(); });
+  </script>
+</body>
+</html>
